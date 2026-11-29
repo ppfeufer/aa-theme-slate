@@ -25,6 +25,9 @@ ______________________________________________________________________
 - [Alliance Auth Theme: Slate](#alliance-auth-theme-slate)
   - [Requirements](#requirements)
   - [Installation](#installation)
+  - [Changelog](#changelog)
+    - [4.1.0 - 2026-11-03](#410-2026-11-03)
+      - [Change](#change)
 
 <!-- mdformat-toc end -->
 
@@ -92,3 +95,17 @@ if "aa_theme_slate" in INSTALLED_APPS:
     # Set Slate Bootstrap Theme for Alliance Auth as the default theme (optional)
     DEFAULT_THEME = "aa_theme_slate.theme.slate.auth_hooks.AaSlateThemeHook"
 ```
+
+<!-- changelog:generated:start -->
+
+## Changelog<a name="changelog"></a>
+
+### [4.1.0](https://github.com/ppfeufer/aa-theme-slate/compare/v4.0.2...v4.1.0) - 2026-11-03<a name="410-2026-11-03"></a>
+
+#### Change<a name="change"></a>
+
+- Bootstrap updated to v5.3.8
+
+See the [full changelog](https://github.com/ppfeufer/aa-theme-slate/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
