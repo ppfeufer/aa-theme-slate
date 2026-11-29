@@ -23,6 +23,7 @@ ______________________________________________________________________
 <!-- mdformat-toc start --slug=gitlab --maxlevel=6 --minlevel=1 -->
 
 - [Alliance Auth Theme: Slate](#alliance-auth-theme-slate)
+  - [Requirements](#requirements)
   - [Installation](#installation)
 
 <!-- mdformat-toc end -->
@@ -30,6 +31,23 @@ ______________________________________________________________________
 ______________________________________________________________________
 
 ![AA Theme: Slate](https://raw.githubusercontent.com/ppfeufer/aa-theme-slate/master/aa_theme_slate/images/aa_theme_slate.jpg)
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                             | Version constraint |
+| ------------------------------------------------------- | ------------------ |
+| Python                                                  | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5,<6`           |
+
+<!-- requirements:generated:end -->
 
 ## Installation<a name="installation"></a>
 
