@@ -26,8 +26,8 @@ ______________________________________________________________________
   - [Requirements](#requirements)
   - [Installation](#installation)
   - [Changelog](#changelog)
-    - [4.1.0 - 2026-11-03](#410-2026-11-03)
-      - [Change](#change)
+    - [4.2.0 - 2026-12-07](#420-2026-12-07)
+      - [Removed](#removed)
 
 <!-- mdformat-toc end -->
 
@@ -47,7 +47,7 @@ ______________________________________________________________________
 
 | Requirement                                             | Version constraint |
 | ------------------------------------------------------- | ------------------ |
-| Python                                                  | `>=3.11,<3.15`     |
+| Python                                                  | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/) | `>=5,<6`           |
 
 <!-- requirements:generated:end -->
@@ -65,7 +65,7 @@ ______________________________________________________________________
 > The last version of Alliance Auth Theme Slate that supports Alliance Auth v3 is `1.7.1`.
 
 ```shell
-pip install aa-theme-slate==4.1.0
+pip install aa-theme-slate==4.2.0
 ```
 
 Now open your `local.py` and add the following right below your `INSTALLED_APPS`:
@@ -100,11 +100,11 @@ if "aa_theme_slate" in INSTALLED_APPS:
 
 ## Changelog<a name="changelog"></a>
 
-### [4.1.0](https://github.com/ppfeufer/aa-theme-slate/compare/v4.0.2...v4.1.0) - 2026-11-03<a name="410-2026-11-03"></a>
+### [4.2.0](https://github.com/ppfeufer/aa-theme-slate/compare/v4.1.0...v4.2.0) - 2026-12-07<a name="420-2026-12-07"></a>
 
-#### Change<a name="change"></a>
+#### Removed<a name="removed"></a>
 
-- Bootstrap updated to v5.3.8
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-theme-slate/blob/master/CHANGELOG.md).
 

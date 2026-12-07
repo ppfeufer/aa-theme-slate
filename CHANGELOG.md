@@ -48,6 +48,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [4.2.0] - 2026-12-07
+
+### Removed
+
+- Support for Python 3.11
+
 ## [4.1.0] - 2026-11-03
 
 ### Change
@@ -381,6 +387,7 @@ if "aa_theme_slate" in INSTALLED_APPS:
 [4.0.1]: https://github.com/ppfeufer/aa-theme-slate/compare/v4.0.0...v4.0.1 "v4.0.1"
 [4.0.2]: https://github.com/ppfeufer/aa-theme-slate/compare/v4.0.1...v4.0.2 "v4.0.2"
 [4.1.0]: https://github.com/ppfeufer/aa-theme-slate/compare/v4.0.2...v4.1.0 "v4.1.0"
-[in development]: https://github.com/ppfeufer/aa-theme-slate/compare/v4.1.0...HEAD "In Development"
+[4.2.0]: https://github.com/ppfeufer/aa-theme-slate/compare/v4.1.0...v4.2.0 "v4.2.0"
+[in development]: https://github.com/ppfeufer/aa-theme-slate/compare/v4.2.0...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"

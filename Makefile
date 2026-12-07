@@ -102,7 +102,7 @@ graph-models: check-python-venv check-myauth-path
 #    - Requirements in README.md
 #    - Changelog in README.md
 .PHONY: prepare-release
-prepare-release: pot
+prepare-release:
 	@echo "Preparing a release…"
 	@read -p "New Version Number: " new_version; \
 	if ! grep -qE "^## \[$$new_version\]" CHANGELOG.md; then \
