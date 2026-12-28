@@ -7,10 +7,12 @@ The tests ensure that the template tags behave as expected under various conditi
 
 # Django
 from django.template import Context, Template
-from django.test import TestCase
+
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
 
 
-class TestTemplateTags(TestCase):
+class TestStartswith(NoSocketsTestCase):
     """
     Unit test class for verifying the functionality of AA Theme Slate template tags.
 
@@ -52,8 +54,8 @@ class TestTemplateTags(TestCase):
         rendered_template = template_to_render.render(self.context)
 
         self.assertInHTML(
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-            rendered_template,
+            needle="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            haystack=rendered_template,
         )
 
     def test_should_not_return_content_when_string_does_not_start_with_substring(self):
@@ -74,6 +76,6 @@ class TestTemplateTags(TestCase):
         rendered_template = template_to_render.render(self.context)
 
         self.assertNotIn(
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
-            rendered_template,
+            member="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+            container=rendered_template,
         )

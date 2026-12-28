@@ -5,14 +5,14 @@ Tests for the theme auth hooks
 # Standard Library
 from unittest.mock import patch
 
-# Django
-from django.test import TestCase
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Theme Slate
 from aa_theme_slate.theme.slate import auth_hooks
 
 
-class SlateThemeHookTests(TestCase):
+class TestAaSlateThemeHook(NoSocketsTestCase):
     """
     Test the theme hook
     """
@@ -50,6 +50,12 @@ class SlateThemeHookTests(TestCase):
         """
 
         self.assertEqual(first=self.theme_hook.header_padding, second="3.6em")
+
+
+class TestRegisterAaSlateHook(NoSocketsTestCase):
+    """
+    Test the registration of the theme hook
+    """
 
     @patch("aa_theme_slate.theme.slate.auth_hooks.AaSlateThemeHook")
     def test_should_register_theme_hook(self, mock_theme_hook):
