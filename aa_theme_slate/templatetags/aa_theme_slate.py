@@ -2,12 +2,17 @@
 Template filter for AA Theme Slate templates
 """
 
+# Third Party
+from sri.templatetags import sri
+
 # Django
+from django.conf import settings
+from django.forms.utils import flatatt
 from django.template.defaulttags import register
 
 
 @register.filter
-def startswith(haystack, needle):
+def startswith(haystack: str | None, needle: str) -> bool:
     """
     Custom Django template filter to check if a string starts with a specified substring.
 
@@ -18,7 +23,7 @@ def startswith(haystack, needle):
     Usage:
         {% load aa_theme_slate %}
 
-        {% if string|starts_with:"substring" %}
+        {% if string|startswith:"substring" %}
             <!-- Render content if the string starts with the substring -->
         {% endif %}
 
@@ -30,4 +35,26 @@ def startswith(haystack, needle):
     :rtype: bool
     """
 
-    return haystack.startswith(needle)
+    return bool(haystack and haystack.startswith(needle))
+
+
+@register.simple_tag
+def slate_sri(path: str) -> str:
+    """
+    Template tag :: get SRI attributes for a static file
+    example: <script src="{% static 'js/app.js' %}" {% slate_sri 'js/app.js' %}></script>
+
+    :param path:
+    :return:
+    """
+
+    if hasattr(sri, "sri_attrs"):
+        return sri.sri_attrs(path)
+
+    # AA 5 uses django-sri < 1, which provides the hash separately.
+    if not getattr(settings, "USE_SRI", not settings.DEBUG):
+        return ""
+
+    return flatatt(
+        {"integrity": sri.sri_integrity_static(path), "crossorigin": "anonymous"}
+    )

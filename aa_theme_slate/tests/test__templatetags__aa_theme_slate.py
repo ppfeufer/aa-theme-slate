@@ -5,11 +5,83 @@ This module contains unit tests for custom template tags used in the AA Theme Sl
 The tests ensure that the template tags behave as expected under various conditions.
 """
 
+# Standard Library
+from types import SimpleNamespace
+from unittest.mock import MagicMock, patch
+
 # Django
 from django.template import Context, Template
+from django.test import override_settings
 
 # Alliance Auth
 from allianceauth.utils.testing import NoSocketsTestCase
+
+# AA Theme Slate
+from aa_theme_slate.templatetags.aa_theme_slate import slate_sri, startswith
+
+
+class TestSlateSri(NoSocketsTestCase):
+    """
+    Test the slate_sri template tag
+    """
+
+    @patch("aa_theme_slate.templatetags.aa_theme_slate.sri")
+    def test_uses_sri_attrs_when_available(self, mock_sri) -> None:
+        """
+        Test the django-sri >= 1 sri_attrs branch
+        """
+
+        mock_sri.sri_attrs.return_value = (
+            'integrity="sha384-test" crossorigin="anonymous"'
+        )
+
+        result = slate_sri(path="css/slate.min.css")
+
+        self.assertEqual(
+            first=result,
+            second='integrity="sha384-test" crossorigin="anonymous"',
+        )
+        mock_sri.sri_attrs.assert_called_once_with("css/slate.min.css")
+
+    @override_settings(USE_SRI=False)
+    @patch(
+        "aa_theme_slate.templatetags.aa_theme_slate.sri",
+        new=SimpleNamespace(),
+    )
+    def test_returns_empty_when_sri_disabled(self) -> None:
+        """
+        Test the legacy branch with SRI disabled
+        """
+
+        result = slate_sri(path="css/slate.min.css")
+
+        self.assertEqual(first=result, second="")
+
+    @override_settings(USE_SRI=True)
+    @patch("aa_theme_slate.templatetags.aa_theme_slate.flatatt")
+    def test_returns_integrity_attributes_when_sri_enabled(self, mock_flatatt) -> None:
+        """
+        Test the legacy branch with SRI enabled
+        """
+
+        mock_flatatt.return_value = 'integrity="sha384-test" crossorigin="anonymous"'
+        mock_sri_integrity_static = MagicMock(return_value="sha384-test")
+        legacy_sri = SimpleNamespace(sri_integrity_static=mock_sri_integrity_static)
+
+        with patch(
+            "aa_theme_slate.templatetags.aa_theme_slate.sri",
+            new=legacy_sri,
+        ):
+            result = slate_sri(path="css/slate.min.css")
+
+        self.assertEqual(
+            first=result,
+            second='integrity="sha384-test" crossorigin="anonymous"',
+        )
+        mock_sri_integrity_static.assert_called_once_with("css/slate.min.css")
+        mock_flatatt.assert_called_once_with(
+            {"integrity": "sha384-test", "crossorigin": "anonymous"}
+        )
 
 
 class TestStartswith(NoSocketsTestCase):
@@ -57,6 +129,12 @@ class TestStartswith(NoSocketsTestCase):
             needle="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             haystack=rendered_template,
         )
+        self.assertTrue(
+            expr=startswith(
+                haystack="Lorem ipsum dolor sit amet",
+                needle="Lorem",
+            )
+        )
 
     def test_should_not_return_content_when_string_does_not_start_with_substring(self):
         """
@@ -78,4 +156,10 @@ class TestStartswith(NoSocketsTestCase):
         self.assertNotIn(
             member="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             container=rendered_template,
+        )
+        self.assertFalse(
+            expr=startswith(
+                haystack="Lorem ipsum dolor sit amet",
+                needle="ipsum",
+            )
         )
