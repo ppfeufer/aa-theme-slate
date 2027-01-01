@@ -1,5 +1,5 @@
-{% load aa_theme_slate static %}
+{% load aa_sri static %}
 
 {% with bootstrap_js="aa_theme_slate/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js" %}
-    <script src="{% static bootstrap_js %}"{% slate_sri bootstrap_js %}></script>
+    <script src="{% static bootstrap_js %}"{% aa_sri bootstrap_js %}></script>
 {% endwith %}
