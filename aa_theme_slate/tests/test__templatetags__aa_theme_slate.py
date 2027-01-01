@@ -11,6 +11,9 @@ from django.template import Context, Template
 # Alliance Auth
 from allianceauth.utils.testing import NoSocketsTestCase
 
+# AA Theme Slate
+from aa_theme_slate.templatetags.aa_theme_slate import startswith
+
 
 class TestStartswith(NoSocketsTestCase):
     """
@@ -57,6 +60,12 @@ class TestStartswith(NoSocketsTestCase):
             needle="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             haystack=rendered_template,
         )
+        self.assertTrue(
+            expr=startswith(
+                haystack="Lorem ipsum dolor sit amet",
+                needle="Lorem",
+            )
+        )
 
     def test_should_not_return_content_when_string_does_not_start_with_substring(self):
         """
@@ -78,4 +87,10 @@ class TestStartswith(NoSocketsTestCase):
         self.assertNotIn(
             member="Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
             container=rendered_template,
+        )
+        self.assertFalse(
+            expr=startswith(
+                haystack="Lorem ipsum dolor sit amet",
+                needle="ipsum",
+            )
         )

@@ -48,6 +48,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- Use AA template tag for Django SRI compatibility
+
 ## [4.2.0] - 2026-12-07
 
 ### Removed
@@ -56,13 +60,13 @@ Section Order:
 
 ## [4.1.0] - 2026-11-03
 
-### Change
+### Changed
 
 - Bootstrap updated to v5.3.8
 
 ## [4.0.2] - 2026-08-04
 
-### Change
+### Changed
 
 - CSS modernized (If you have an older browser that can't handle the new CSS, update your browser…)
 

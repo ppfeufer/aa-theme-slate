@@ -7,7 +7,7 @@ from django.template.defaulttags import register
 
 
 @register.filter
-def startswith(haystack, needle):
+def startswith(haystack: str | None, needle: str) -> bool:
     """
     Custom Django template filter to check if a string starts with a specified substring.
 
@@ -18,7 +18,7 @@ def startswith(haystack, needle):
     Usage:
         {% load aa_theme_slate %}
 
-        {% if string|starts_with:"substring" %}
+        {% if string|startswith:"substring" %}
             <!-- Render content if the string starts with the substring -->
         {% endif %}
 
@@ -30,4 +30,4 @@ def startswith(haystack, needle):
     :rtype: bool
     """
 
-    return haystack.startswith(needle)
+    return bool(haystack and haystack.startswith(needle))

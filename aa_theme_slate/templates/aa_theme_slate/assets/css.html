@@ -1,12 +1,16 @@
-{% load aa_theme_slate sri %}
+{% load aa_sri static %}
 
 <!-- Slate Theme CSS -->
-{% sri_static "aa_theme_slate/libs/bootswatch/5.3.8/slate/bootstrap.min.css" %}
+{% with bootstrap_css="aa_theme_slate/libs/bootswatch/5.3.8/slate/bootstrap.min.css" %}
+    <link rel="stylesheet" href="{% static bootstrap_css %}"{% aa_sri bootstrap_css %}>
+{% endwith %}
 
 {% if request.path %}
     {% if request.path|startswith:"/forum/" %}
         <!-- AA Forum related CSS -->
-        {% sri_static "aa_theme_slate/css/community-app-fixes/aa-forum.min.css" %}
+        {% with aa_forum_css="aa_theme_slate/css/community-app-fixes/aa-forum.min.css" %}
+            <link rel="stylesheet" href="{% static aa_forum_css %}"{% aa_sri aa_forum_css %}>
+        {% endwith %}
         <!-- AA Forum related CSS Ends -->
     {% endif %}
 {% endif %}
